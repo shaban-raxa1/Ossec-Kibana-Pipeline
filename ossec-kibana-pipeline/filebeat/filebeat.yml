@@ -1,0 +1,29 @@
+# Filebeat 8.x - ship the NDJSON produced by ossec_alerts_to_json.py
+# Keep this minimal. Parsing already happened in the converter; Filebeat only ships.
+
+filebeat.inputs:
+  - type: filestream
+    id: ossec-alerts
+    paths:
+      - /var/log/ossec-json/alerts.ndjson
+    parsers:
+      - ndjson:
+          target: ""
+          overwrite_keys: true
+          add_error_key: true
+
+setup.ilm.enabled: false
+setup.template.enabled: false   # we load our own template (elasticsearch/index-template.json)
+
+output.elasticsearch:
+  hosts: ["https://elastic.example.internal:9200"]
+  index: "ossec-alerts-%{+yyyy.MM.dd}"
+  pipeline: "ossec-alerts"
+  username: "${ES_USER}"
+  password: "${ES_PASS}"
+  ssl.certificate_authorities: ["/etc/filebeat/certs/ca.crt"]
+
+processors:
+  - drop_fields:
+      fields: ["agent.ephemeral_id", "agent.id", "ecs.version", "input.type", "log.offset"]
+      ignore_missing: true

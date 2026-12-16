@@ -1,0 +1,28 @@
+** Alert 1764803649.1021: - syslog,sshd,authentication_failed,
+2026 Dec 03 21:14:09 (web01) 10.0.0.5->/var/log/auth.log
+Rule: 5716 (level 5) -> 'SSHD authentication failed.'
+Src IP: 203.0.113.9
+User: root
+Dec  3 21:14:09 web01 sshd[2211]: Failed password for root from 203.0.113.9 port 51122 ssh2
+
+** Alert 1764803655.1388: mail  - syslog,sshd,authentication_failures,
+2026 Dec 03 21:14:15 (web01) 10.0.0.5->/var/log/auth.log
+Rule: 5720 (level 10) -> 'Multiple SSHD authentication failures.'
+Src IP: 203.0.113.9
+User: root
+Dec  3 21:14:13 web01 sshd[2215]: Failed password for root from 203.0.113.9 port 51130 ssh2
+Dec  3 21:14:15 web01 sshd[2219]: Failed password for root from 203.0.113.9 port 51134 ssh2
+
+** Alert 1764804001.2290: - ossec,syscheck,
+2026 Dec 03 21:20:01 (db02) 10.0.0.12->syscheck
+Rule: 550 (level 7) -> 'Integrity checksum changed.'
+Integrity checksum changed for: '/etc/passwd'
+Size changed from '1822' to '1870'
+Old md5sum was: '2f1b7c0f6a2a0c9f5d1e3b4a5c6d7e8f'
+New md5sum was: '9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d'
+
+** Alert 1764804120.2477: - ossec,
+2026 Dec 03 21:22:00 ossec-server->ossec-monitord
+Rule: 502 (level 3) -> 'Ossec server started.'
+ossec: Ossec started.
+

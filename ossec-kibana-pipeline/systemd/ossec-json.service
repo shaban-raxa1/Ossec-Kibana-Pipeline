@@ -1,0 +1,21 @@
+[Unit]
+Description=Convert OSSEC alerts.log to NDJSON for Filebeat
+After=ossec.service
+Wants=ossec.service
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/mkdir -p /var/log/ossec-json
+ExecStart=/usr/bin/python3 /opt/ossec-kibana-pipeline/scripts/ossec_alerts_to_json.py /var/ossec/logs/alerts/alerts.log --follow -o /var/log/ossec-json/alerts.ndjson
+Restart=on-failure
+RestartSec=5
+# alerts.log is readable by the ossec group
+User=root
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/ossec-json
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

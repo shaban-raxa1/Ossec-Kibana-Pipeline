@@ -1,0 +1,45 @@
+{
+  "index_patterns": ["ossec-alerts-*"],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "index.default_pipeline": "ossec-alerts"
+    },
+    "mappings": {
+      "dynamic": "false",
+      "properties": {
+        "@timestamp":   { "type": "date" },
+        "ingested_at":  { "type": "date" },
+        "alert_id":     { "type": "keyword" },
+        "source":       { "type": "keyword" },
+        "agent":        { "type": "keyword" },
+        "agent_ip":     { "type": "ip", "ignore_malformed": true },
+        "location":     { "type": "keyword" },
+        "rule_id":      { "type": "integer" },
+        "level":        { "type": "integer" },
+        "severity":     { "type": "keyword" },
+        "description":  { "type": "text", "fields": { "keyword": { "type": "keyword", "ignore_above": 256 } } },
+        "groups":       { "type": "keyword" },
+        "src_ip":       { "type": "ip", "ignore_malformed": true },
+        "src_port":     { "type": "integer" },
+        "dst_ip":       { "type": "ip", "ignore_malformed": true },
+        "dst_port":     { "type": "integer" },
+        "user":         { "type": "keyword" },
+        "full_log":     { "type": "text" },
+        "src_geo": {
+          "properties": {
+            "location":         { "type": "geo_point" },
+            "country_iso_code": { "type": "keyword" },
+            "country_name":     { "type": "keyword" },
+            "city_name":        { "type": "keyword" }
+          }
+        }
+      }
+    }
+  },
+  "_meta": {
+    "description": "OSSEC alerts converted by ossec_alerts_to_json.py"
+  }
+}
